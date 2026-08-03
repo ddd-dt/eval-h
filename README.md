@@ -39,15 +39,15 @@ The evaluator is a template, you decide what number type to use.
 | Macro             | Value | Description |
 |-------------------|-------|-------------|
 | EvOK              | 0     | Evaluation completed successfully |
-| EvErrDivZero      | 1     | Division by zero |
-| EvErrUnknownChar  | 2     | Invalid / unsupported character found |
-| EvErrMoreLP       | 3     | Unclosed left parenthesis |
-| EvErrMoreRP       | 4     | Extra redundant right parenthesis |
-| EvErrIllegalUnary | 5     | Unary `+/-` placed at illegal position |
-| EvErrImplicitMul  | 6     | Implicit multiplication detected |
-| EvErrMultiDot     | 7     | Multiple decimal dots within one number |
-| EvErrStackFull    | 8     | Internal stack limit(256) reached |
-| EvErrTrailingOp   | 9     | Expression ends with operator symbol |
+| EvDivZero      | 1     | Division by zero |
+| EvUnknownChar  | 2     | Invalid / unsupported character found |
+| EvMoreLP       | 3     | Unclosed left parenthesis |
+| EvMoreRP       | 4     | Extra redundant right parenthesis |
+| EvIllegalUnary | 5     | Unary `+/-` placed at illegal position |
+| EvImplicitMul  | 6     | Implicit multiplication detected |
+| EvMultiDot     | 7     | Multiple decimal dots within one number |
+| EvStackFull    | 8     | Internal stack limit(256) reached |
+| EvTrailingOp   | 9     | Expression ends with operator symbol |
 
 ## Quick Example
 ```cpp
