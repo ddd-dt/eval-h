@@ -85,7 +85,7 @@ double res = eval<double>(buf);
 MIT License
 
 ## Author
-Your‑Name‑Here
+ddd-dt
 
 ## Notes
 - Core logic inside `eval.h`, do not modify unless you know exactly what you are doing.
