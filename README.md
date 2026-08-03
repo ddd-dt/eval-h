@@ -13,7 +13,9 @@ This library uses C++ template.
 > Warning: When using integer types, decimal fractions are silently truncated, no error will be raised.
 
 ## Features
-- Operators: `+ - * /` ; parentheses `()` ; unary minus
+- Operators: `+ - * /`
+- parentheses `()`
+- unary minus
 - Numeral prefix: `0b` binary, `0o` octal, `0x` hexadecimal
 - Decimal point support
 - Fixed‑size internal evaluation stack, capacity = 256
