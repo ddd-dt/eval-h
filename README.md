@@ -1,38 +1,36 @@
 # eval‑h
-Single‑header lightweight C++ arithmetic expression evaluator.
-No external dependencies. Just include `eval.h` into your project.
+A tiny math expression evaluator.
+Just drop `eval.h` in your project and you're good to go.
 
-## What does template do?
-This library uses C++ template.
-**You pick the numeric type for storage and return value.**
+## Choosing numeric type
+This library is built with C++ templates.
+**You choose the numeric type for storage and return value.**
 
-- `eval<double>(expr)` -> store numbers as 'double', return 'double' (recommended for decimal points)
-- `eval<float>(expr)` -> store numbers as 'float', return 'float'
-- `eval<int>(expr)` -> store numbers as 'int', return 'int'
+- `eval<double>(expr)`: store numbers as `double`, return `double` (recommended for decimal points)
+- `eval<float>(expr)`: store numbers as `float`, return `float`
+- `eval<int>(expr)`: store numbers as `int`, return `int`
 
-> Warning: When using integer types, decimal fractions are silently truncated, no error will be raised.
+> If you use integer types, fractional parts get truncated automatically. No error will be triggered.
 
 ## Features
-- Operators: `+ - * /`
-- parentheses `()`
-- unary minus
-- Numeral prefix: 0b binary, 0o octal, 0x hexadecimal
+- Operators: `+ - * /`; parentheses `()`; unary minus
+- Numeral prefix: `0b` binary, `0o` octal, `0x` hexadecimal
 - Decimal point support
 - Fixed‑size internal evaluation stack, capacity = 256
 - Error status reported via global variable `errorcode`
 
-## Critical Constraints & Caveats (MUST READ)
+## Limitations & Important Notes
 1. **NOT thread‑safe**
-   Global 'inline int errorcode'. It will be overwritten on every 'eval() call.
-   Read 'errorcode' **immediately** after calling 'eval()'.
+   There is a global `inline int errorcode`. Its value gets overwritten on every `eval()` call.
+   Read `errorcode` **immediately** after calling `eval()`.
    C++17 or newer compiler is recommended for correct linkage of inline global variable.
 
-2. Very long decimal digit sequences will cause heavy CPU loop inside 'fscale'.
-   This library targets normal calculator‑style input, not huge digit streams.
+2. Very long decimal digit sequences will cause heavy CPU loop inside `fscale`.
+   This library is designed for regular calculator input, not massive digit streams.
 
 3. Unsupported syntax
-   - Implicit multiplication: `2(3+4)` → error
-   - Scientific notation such as `1e6` → unknown character error
+   - Implicit multiplication: `2(3+4)` -> error
+   - Scientific notation such as `1e6` -> unknown character error
 
 ## Error codes reference
 | Macro             | Value | Description |
@@ -44,7 +42,7 @@ This library uses C++ template.
 | EvErrMoreRP       | 4     | Extra redundant right parenthesis |
 | EvErrIllegalUnary | 5     | Unary `+/-` placed at illegal position |
 | EvErrImplicitMul  | 6     | Implicit multiplication detected |
-| EvErrMultiDot     | 7     | Multiple decimal dots for single number |
+| EvErrMultiDot     | 7     | Multiple decimal dots within one number |
 | EvErrStackFull    | 8     | Internal stack limit(256) reached |
 | EvErrTrailingOp   | 9     | Expression ends with operator symbol |
 
@@ -58,7 +56,7 @@ int main() {
     double result = eval<double>("0x10 + 3.14 * (5 - 2)");
 
     if (errorcode != EvOK) {
-        fprintf(stderr, "Eval failed, error code: %d\n", errorcode)
+        fprintf(stderr, "Eval failed, error code: %d\n", errorcode);
     } else {
         printf("Result = %f\n", result);
     }
@@ -70,9 +68,9 @@ int main() {
 }
 ```
 
-## Input Usage Hint
+## Input Tips
 > Do NOT use `scanf("%s", buf)` to read expression string.
-> `scanf` stops reading at whitespace character, which truncates your input like "1 - 2" to "1".
+> `scanf` stops reading at whitespace character, which truncates your input like "1 - 2" down to "1".
 
 > Use `fgets()` to read full line including spaces:
 ```cpp
@@ -88,5 +86,4 @@ MIT License
 ddd-dt
 
 ## Notes
-- Core logic inside `eval.h`, do not modify unless you know exactly what you are doing.
-- Fixed stack size 256, deep nested expressions will return `EvErrStackFull` instead of crash.
+- Fixed stack size 256, deep nested expressions will return `EvErrStackFull` rather than crashing.
