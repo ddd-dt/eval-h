@@ -1,9 +1,12 @@
 # eval‑h
 A tiny math expression evaluator.
-Just drop `eval.h` in your project and you're good to go.
+Just drop `eval.h` into your project and you're good to go.
+
+## Getting Started
+Copy `eval.h` into your project source tree, `#include "eval.h"`, and compile as usual.
 
 ## Choosing numeric type
-This library is built with C++ templates.
+The evaluator is a template, you decide what number type to use.
 **You choose the numeric type for storage and return value.**
 
 - `eval<double>(expr)`: store numbers as `double`, return `double` (recommended for decimal points)
@@ -29,8 +32,8 @@ This library is built with C++ templates.
    This library is designed for regular calculator input, not massive digit streams.
 
 3. Unsupported syntax
-   - Implicit multiplication: `2(3+4)` -> error
-   - Scientific notation such as `1e6` -> unknown character error
+   - Implicit multiplication like `2(3+4)` isn't supported
+   - No `1e6` style (exponential) notation
 
 ## Error codes reference
 | Macro             | Value | Description |
@@ -69,7 +72,7 @@ int main() {
 ```
 
 ## Input Tips
-> Do NOT use `scanf("%s", buf)` to read expression string.
+> Do NOT use `scanf("%s", buf)` to read expression strings.
 > `scanf` stops reading at whitespace character, which truncates your input like "1 - 2" down to "1".
 
 > Use `fgets()` to read full line including spaces:
