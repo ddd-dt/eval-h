@@ -6,9 +6,9 @@ No external dependencies. Just include `eval.h` into your project.
 This library uses C++ template.
 **You pick the numeric type for storage and return value.**
 
-- `eval<double>(expr)` → store numbers as `double`, return `double` (recommended for decimal points)
-- `eval<float>(expr)` → store numbers as `float`, return `float`
-- `eval<int>(expr)` → store numbers as `int`, return `int`
+- `eval<double>(expr)` -> store numbers as 'double', return 'double' (recommended for decimal points)
+- `eval<float>(expr)` -> store numbers as 'float', return 'float'
+- `eval<int>(expr)` -> store numbers as 'int', return 'int'
 
 > Warning: When using integer types, decimal fractions are silently truncated, no error will be raised.
 
@@ -23,16 +23,16 @@ This library uses C++ template.
 
 ## Critical Constraints & Caveats (MUST READ)
 1. **NOT thread‑safe**
-   Global `inline int errorcode`. It will be overwritten on every `eval()` call.
-   Read `errorcode` **immediately** after calling `eval()`.
+   Global 'inline int errorcode'. It will be overwritten on every 'eval() call.
+   Read 'errorcode' **immediately** after calling 'eval()'.
    C++17 or newer compiler is recommended for correct linkage of inline global variable.
 
 2. Numeral prefix limitation
-   `0b / 0o / 0x` only works for numbers at top‑level scope.
+   0b /0o /0x only works for numbers at top‑level scope.
    Prefix inside parentheses like `(0b100)` will not be recognized and triggers unknown‑character error.
 
 3. Division‑by‑zero check uses exact equality `B == N(0)`
-   Floating‑point near‑zero tiny values do **not** trigger `EvErrDivZero`, may produce `inf` / `nan`.
+   Floating‑point near‑zero tiny values do **not** trigger `EvErrDivZero`, may produce inf / nan.
    Integer division behaves correctly.
 
 4. Very long decimal digit sequences will cause heavy CPU loop inside `fscale`.
@@ -80,7 +80,7 @@ int main() {
 
 ## Input Usage Hint
 > Do NOT use `scanf("%s", buf)` to read expression string.
-> `scanf` stops reading at whitespace character, which truncates your input like `"1 - 2"` to `"1"`.
+> `scanf` stops reading at whitespace character, which truncates your input like "1 - 2" to "1".
 
 > Use `fgets()` to read full line including spaces:
 ```cpp
