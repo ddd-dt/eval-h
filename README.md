@@ -27,14 +27,10 @@ This library uses C++ template.
    Read 'errorcode' **immediately** after calling 'eval()'.
    C++17 or newer compiler is recommended for correct linkage of inline global variable.
 
-2. Division‑by‑zero check uses exact equality `B == N(0)`
-   Floating‑point near‑zero tiny values do **not** trigger `EvErrDivZero`, may produce inf / nan.
-   Integer division behaves correctly.
-
-3. Very long decimal digit sequences will cause heavy CPU loop inside `fscale`.
+2. Very long decimal digit sequences will cause heavy CPU loop inside 'fscale'.
    This library targets normal calculator‑style input, not huge digit streams.
 
-4. Unsupported syntax
+3. Unsupported syntax
    - Implicit multiplication: `2(3+4)` → error
    - Scientific notation such as `1e6` → unknown character error
 
