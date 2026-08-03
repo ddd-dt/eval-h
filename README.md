@@ -16,7 +16,7 @@ This library uses C++ template.
 - Operators: `+ - * /`
 - parentheses `()`
 - unary minus
-- Numeral prefix: `0b` binary, `0o` octal, `0x` hexadecimal
+- Numeral prefix: 0b binary, 0o octal, 0x hexadecimal
 - Decimal point support
 - Fixed‑size internal evaluation stack, capacity = 256
 - Error status reported via global variable `errorcode`
